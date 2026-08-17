@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "title": "World Bank Data Scraper Input",
+  "description": "Configure which countries, indicators, and year range to fetch from World Bank Open Data API.",
+  "type": "object",
+  "properties": {
+    "indicators": {
+      "title": "Indicators",
+      "type": "array",
+      "description": "World Bank indicator codes to fetch. Common: NY.GDP.MKTP.CD (GDP), SP.POP.TOTL (Population), FP.CPI.TOTL.ZG (Inflation), SL.UEM.TOTL.ZS (Unemployment), NE.EXP.GNFS.ZS (Exports % GDP)",
+      "prefill": ["NY.GDP.MKTP.CD", "SP.POP.TOTL", "FP.CPI.TOTL.ZG"],
+      "editor": "stringList"
+    },
+    "countries": {
+      "title": "Countries",
+      "type": "array",
+      "description": "ISO 3-letter country codes (e.g. USA, CHN, DEU). Leave empty to fetch ALL countries.",
+      "prefill": ["USA", "CHN", "DEU", "GBR", "JPN", "IND", "BRA"],
+      "editor": "stringList"
+    },
+    "startYear": {
+      "title": "Start Year",
+      "type": "integer",
+      "description": "Start year for data range",
+      "prefill": 2015,
+      "minimum": 1960,
+      "maximum": 2030
+    },
+    "endYear": {
+      "title": "End Year",
+      "type": "integer",
+      "description": "End year for data range (inclusive)",
+      "prefill": 2024,
+      "minimum": 1960,
+      "maximum": 2030
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of data points to return",
+      "prefill": 10,
+      "default": 50,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "includeNullValues": {
+      "title": "Include Null Values",
+      "type": "boolean",
+      "description": "Include data points where value is null/missing",
+      "prefill": false,
+      "default": false
+    }
+  }
+}
