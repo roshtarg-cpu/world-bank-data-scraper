@@ -2,61 +2,53 @@
   "actorSpecification": 1,
   "name": "world-bank-data-scraper",
   "title": "World Bank Data Scraper — Economic Indicators & GDP",
-  "description": "Scrape World Bank Open Data: GDP, inflation, population, trade, education, health indicators for 265+ countries. Returns structured JSON for AI agents, Claude, ChatGPT, and MCP pipelines. Zero API key needed. Works with Apify MCP.",
+  "description": "Scrape World Bank Open Data: GDP, inflation, population, trade, education, health indicators for 265+ countries. Returns structured JSON for AI agents, Claude, ChatGPT, and MCP pipelines. Zero API key needed.",
   "version": "0.1",
   "buildTag": "latest",
   "dockerfile": "../Dockerfile",
   "output": {
     "actorOutputSchemaVersion": 1,
-    "fields": [
-      {
-        "name": "countryCode",
+    "properties": {
+      "countryCode": {
         "type": "string",
-        "description": "ISO 3166-1 alpha-3 country code",
+        "description": "ISO 3-letter country code (e.g. USA, CHN)",
         "template": "{{{countryCode}}}"
       },
-      {
-        "name": "countryName",
+      "countryName": {
         "type": "string",
         "description": "Country name",
         "template": "{{{countryName}}}"
       },
-      {
-        "name": "indicatorId",
+      "indicatorId": {
         "type": "string",
         "description": "World Bank indicator ID (e.g. NY.GDP.MKTP.CD)",
         "template": "{{{indicatorId}}}"
       },
-      {
-        "name": "indicatorName",
+      "indicatorName": {
         "type": "string",
         "description": "Human-readable indicator name",
         "template": "{{{indicatorName}}}"
       },
-      {
-        "name": "year",
+      "year": {
         "type": "string",
         "description": "Year of the data point",
         "template": "{{{year}}}"
       },
-      {
-        "name": "value",
+      "value": {
         "type": "string",
         "description": "Numeric value (null if not available)",
         "template": "{{{value}}}"
       },
-      {
-        "name": "unit",
+      "unit": {
         "type": "string",
         "description": "Unit of measurement",
         "template": "{{{unit}}}"
       },
-      {
-        "name": "scrapedAt",
+      "scrapedAt": {
         "type": "string",
         "description": "ISO timestamp when scraped",
         "template": "{{{scrapedAt}}}"
       }
-    ]
+    }
   }
 }
