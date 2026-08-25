@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "world-bank-data-scraper",
-  "title": "World Bank Data Scraper — Economic Indicators & GDP",
+  "title": "World Bank Data Scraper \u2014 Economic Indicators & GDP",
   "description": "Scrape World Bank Open Data: GDP, inflation, population, trade, education, health indicators for 265+ countries. Returns structured JSON for AI agents, Claude, ChatGPT, and MCP pipelines. Zero API key needed.",
   "version": "0.1",
   "buildTag": "latest",
@@ -48,6 +48,29 @@
         "type": "string",
         "description": "ISO timestamp when scraped",
         "template": "{{{scrapedAt}}}"
+      }
+    }
+  },
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "fields": {},
+      "views": {
+        "overview": {
+          "title": "Results",
+          "transformation": {
+            "fields": [
+              "countryCode",
+              "countryName",
+              "indicatorId",
+              "indicatorName",
+              "year",
+              "value",
+              "unit",
+              "scrapedAt"
+            ]
+          }
+        }
       }
     }
   }
